@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Angelica Arriesgado — Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:   #0D0D0D;
+    --black2:  #161616;
+    --black3:  #1F1F1F;
+    --cream:   #F5F0E8;
+    --cream2:  #EDE7D9;
+    --gold:    #C9A84C;
+    --gold2:   #E2C06A;
+    --gold3:   #A07830;
+    --gold-dim: rgba(201,168,76,0.12);
+    --gold-line: rgba(201,168,76,0.3);
+    --text-muted: #9A9080;
+    --text-cream: #D6CCBC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold3); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(13,13,13,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 500;
+    letter-spacing: 0.08em; color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 400;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 10rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: 'AA';
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw; font-weight: 600;
+    color: rgba(201,168,76,0.035);
+    line-height: 1; pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.75rem; font-weight: 400;
+  }
+  .hero-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 500; line-height: 1.08;
+    color: var(--cream); margin-bottom: 2rem;
+    max-width: 800px;
+  }
+  .hero-headline em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 0.95rem; color: var(--text-muted);
+    line-height: 1.9; max-width: 520px;
+    margin-bottom: 3rem; font-weight: 300;
+  }
+  .hero-sub strong { color: var(--cream); font-weight: 400; }
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--gold); color: var(--black);
+    padding: 1rem 2.5rem;
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 12px;
+    border: 1px solid var(--gold-line); color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: var(--gold-dim); }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 5rem;
+    border-top: 1px solid var(--gold-line);
+    padding-top: 2.5rem;
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 500; color: var(--gold); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.25rem; font-weight: 400;
+  }
+  .section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 500; line-height: 1.15;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 0.9rem; color: var(--text-muted);
+    line-height: 1.9; max-width: 480px;
+    margin-bottom: 3.5rem; font-weight: 300;
+  }
+
+  /* ABOUT */
+  .about { background: var(--black2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center; }
+  .about-img {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--black3);
+    border: 1px solid var(--gold-line);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(201,168,76,0.025) 40px, rgba(201,168,76,0.025) 41px
+    );
+  }
+  .about-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 600;
+    color: rgba(201,168,76,0.18); letter-spacing: -0.02em;
+  }
+  .corner-tl {
+    position: absolute; top: -1px; left: -1px;
+    width: 44px; height: 44px;
+    border-left: 2px solid var(--gold); border-top: 2px solid var(--gold);
+  }
+  .corner-br {
+    position: absolute; bottom: -1px; right: -1px;
+    width: 44px; height: 44px;
+    border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  }
+  .about-tag {
+    position: absolute; bottom: 1.25rem; left: 0; right: 0;
+    text-align: center; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+  }
+  .about-body p {
+    font-size: 0.9rem; color: var(--text-muted);
+    line-height: 1.95; margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .about-body p strong { color: var(--cream); font-weight: 400; }
+  .skills-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-top: 2rem;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.04em;
+  }
+  .skill-item::before {
+    content: ''; width: 4px; height: 4px;
+    background: var(--gold); border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* SERVICES */
+  .services { background: var(--black); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--gold-line);
+    border: 1px solid var(--gold-line);
+  }
+  .service-card {
+    background: var(--black); padding: 2.5rem 2rem;
+    position: relative; overflow: hidden; transition: background 0.2s;
+  }
+  .service-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { background: var(--black2); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600;
+    color: rgba(201,168,76,0.1); line-height: 1; margin-bottom: 1.5rem;
+  }
+  .service-name {
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .service-desc {
+    font-size: 0.85rem; color: var(--text-muted);
+    line-height: 1.85; margin-bottom: 1.5rem; font-weight: 300;
+  }
+  .service-list { list-style: none; }
+  .service-list li {
+    font-size: 0.78rem; color: var(--text-muted);
+    padding: 6px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex; gap: 10px; align-items: center;
+  }
+  .service-list li:last-child { border-bottom: none; }
+  .service-list li::before { content: '—'; color: var(--gold); font-size: 0.7rem; }
+
+  /* PACKAGES */
+  .packages { background: var(--black2); }
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .pkg {
+    border: 1px solid var(--gold-line); padding: 2.5rem 2rem;
+    position: relative; transition: border-color 0.2s, transform 0.2s;
+    background: var(--black);
+  }
+  .pkg:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .pkg.featured {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #1a1600 0%, var(--black3) 100%);
+  }
+  .pkg-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--black);
+    font-size: 0.65rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 500; padding: 4px 16px;
+  }
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 500; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .pkg-price {
+    font-size: 2rem; font-weight: 500; color: var(--gold);
+    margin: 1rem 0 0.25rem; line-height: 1;
+  }
+  .pkg-price span { font-size: 0.8rem; color: var(--text-muted); font-weight: 300; }
+  .pkg-tagline { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; }
+  .pkg-divider { height: 1px; background: var(--gold-line); margin-bottom: 1.5rem; }
+  .pkg-list { list-style: none; margin-bottom: 2rem; }
+  .pkg-list li {
+    font-size: 0.82rem; color: var(--text-muted);
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 10px; align-items: flex-start; font-weight: 300;
+  }
+  .pkg-list li::before {
+    content: '✦'; color: var(--gold); font-size: 0.55rem;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .pkg-cta {
+    display: block; text-align: center; padding: 0.85rem;
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500; transition: all 0.2s;
+    border: 1px solid var(--gold-line); color: var(--gold);
+  }
+  .pkg-cta:hover, .pkg.featured .pkg-cta {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+  }
+
+  /* CONTACT */
+  .contact { background: var(--black); }
+  .contact-inner {
+    border: 1px solid var(--gold-line); padding: 5rem 4rem;
+    text-align: center; position: relative; overflow: hidden;
+    background: var(--black2);
+  }
+  .contact-inner::before {
+    content: ''; position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 1px; background: var(--gold);
+  }
+  .contact-inner::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 1px; background: var(--gold);
+  }
+  .contact-sub {
+    font-size: 0.9rem; color: var(--text-muted);
+    max-width: 480px; margin: 0 auto 3rem;
+    line-height: 1.9; font-weight: 300;
+  }
+  .contact-cards {
+    display: flex; justify-content: center; gap: 1.5rem;
+    flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .contact-card {
+    border: 1px solid var(--gold-line); padding: 1.75rem 2.5rem;
+    text-decoration: none; min-width: 240px;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .contact-card:hover {
+    border-color: var(--gold); background: var(--gold-dim); transform: translateY(-2px);
+  }
+  .contact-card-label {
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); font-weight: 500;
+  }
+  .contact-card-val { font-size: 0.85rem; color: var(--cream); font-weight: 300; }
+  .contact-card-icon { font-size: 1.1rem; color: var(--gold); margin-bottom: 2px; }
+  .contact-note {
+    font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.06em;
+  }
+  .contact-note strong { color: var(--gold); font-weight: 400; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black2); border-top: 1px solid var(--gold-line);
+    padding: 1.75rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--gold); font-weight: 500;
+    letter-spacing: 0.06em; text-decoration: none;
+  }
+  footer p { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.06em; }
+  .footer-back {
+    font-size: 0.72rem; color: var(--text-muted);
+    text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.8s ease both; }
+  .hero-headline { animation: fadeUp 0.9s ease 0.1s both; }
+  .hero-sub      { animation: fadeUp 0.9s ease 0.2s both; }
+  .hero-btns     { animation: fadeUp 0.9s ease 0.3s both; }
+  .hero-stats    { animation: fadeUp 0.9s ease 0.4s both; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 8rem 1.5rem 4rem; }
+    .hero::before { font-size: 50vw; right: -1rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img { aspect-ratio: 3/2; }
+    .services-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .contact-inner { padding: 3rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Angelica Arriesgado</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Social Media Manager · Philippines</div>
+  <h1 class="hero-headline">
+    Your brand has a story<br>worth <em>telling.</em>
+  </h1>
+  <p class="hero-sub">
+    I'm <strong>Angelica Arriesgado</strong> — a social media manager with a passion for turning brands into communities. Whether you're just starting out or ready to level up, I'll build a presence that feels like you — and works for you.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">Work with me →</a>
+    <a href="#packages" class="btn-outline">View packages</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">3+</div>
+      <div class="hero-stat-label">Platforms managed</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">100%</div>
+      <div class="hero-stat-label">Client-focused</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">PH</div>
+      <div class="hero-stat-label">Based · Available globally</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="about-img">
+        <div class="about-initials">AA</div>
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+        <div class="about-tag">Angelica Arriesgado · SMM</div>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="section-eyebrow">About me</div>
+      <h2 class="section-title">I tell stories that move people — and brands forward.</h2>
+      <p>Hi, I'm <strong>Angelica</strong> — a Social Media Manager based in the Philippines. I believe every brand, no matter the size, has a story worth sharing. My job is to help you find that story and tell it in a way that genuinely connects with the right people.</p>
+      <p>I don't just post and disappear. I show up consistently, think strategically, and care deeply about seeing your brand grow. When you work with me, you're getting a <strong>dedicated partner</strong> — someone invested in your success, not just your feed.</p>
+      <p>I create content that feels <strong>authentic, intentional, and on-brand</strong> — from scroll-stopping reels to captions that spark real conversations.</p>
+      <div class="skills-grid">
+        <div class="skill-item">Content Creation</div>
+        <div class="skill-item">Social Media Strategy</div>
+        <div class="skill-item">Copywriting & Captions</div>
+        <div class="skill-item">Canva Graphic Design</div>
+        <div class="skill-item">Community Management</div>
+        <div class="skill-item">Analytics & Reporting</div>
+        <div class="skill-item">Content Calendar Planning</div>
+        <div class="skill-item">Instagram · Facebook · TikTok</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-eyebrow">What I offer</div>
+  <h2 class="section-title">Services built around your brand</h2>
+  <p class="section-sub">Every business is different — so I don't believe in one-size-fits-all social media. Here's how I show up for you.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Content Creation</div>
+      <p class="service-desc">Scroll-stopping content tailored to your brand voice — from captions and graphics to short-form video scripts.</p>
+      <ul class="service-list">
+        <li>Caption & copywriting</li>
+        <li>Graphic design via Canva</li>
+        <li>Reels & TikTok scripting</li>
+        <li>Monthly content calendar</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Social Media Strategy</div>
+      <p class="service-desc">A clear, customized plan that defines your goals, target audience, content pillars, and growth roadmap.</p>
+      <ul class="service-list">
+        <li>Audience & niche research</li>
+        <li>Competitor analysis</li>
+        <li>Platform recommendations</li>
+        <li>Monthly performance review</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Community Management</div>
+      <p class="service-desc">Daily engagement with your audience — responding to comments, DMs, and building genuine connections that last.</p>
+      <ul class="service-list">
+        <li>Comment & DM management</li>
+        <li>Brand reputation monitoring</li>
+        <li>Audience engagement</li>
+        <li>Weekly engagement reports</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="section-eyebrow">Investment</div>
+  <h2 class="section-title">Simple, transparent pricing</h2>
+  <p class="section-sub">Choose the package that fits where your brand is right now. All packages include a free discovery call before we begin.</p>
+  <div class="packages-grid">
+
+    <div class="pkg">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-price">₱5,000 <span>/ month</span></div>
+      <div class="pkg-tagline">Perfect for getting started</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-list">
+        <li>1 social media platform</li>
+        <li>8 posts per month</li>
+        <li>Caption writing</li>
+        <li>Basic Canva graphics</li>
+        <li>Monthly analytics report</li>
+      </ul>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+
+    <div class="pkg featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Growth</div>
+      <div class="pkg-price">₱10,000 <span>/ month</span></div>
+      <div class="pkg-tagline">For brands ready to grow</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-list">
+        <li>2 social media platforms</li>
+        <li>16 posts per month</li>
+        <li>Caption writing & strategy</li>
+        <li>Custom Canva graphics</li>
+        <li>Community management</li>
+        <li>Bi-weekly reports</li>
+      </ul>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-price">₱18,000 <span>/ month</span></div>
+      <div class="pkg-tagline">Full-service management</div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-list">
+        <li>3 social media platforms</li>
+        <li>24 posts per month</li>
+        <li>Full content strategy</li>
+        <li>Reels & short-form video</li>
+        <li>Daily community management</li>
+        <li>Weekly reports & strategy calls</li>
+      </ul>
+      <a href="#contact" class="pkg-cta">Get started</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:1rem;">Get in touch</div>
+    <h2 class="section-title">Ready to tell your brand's story?</h2>
+    <p class="contact-sub">Let's start with a free discovery call. No pressure — just a real conversation about your brand, your goals, and how I can help. Reach out through any of the options below and I'll get back to you within 24 hours.</p>
+    <div class="contact-cards">
+      <a href="mailto:angel4u.creative@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉</div>
+        <div class="contact-card-label">Email me</div>
+        <div class="contact-card-val">angel4u.creative@gmail.com</div>
+      </a>
+      <a href="https://web.facebook.com/draceli1107/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">f</div>
+        <div class="contact-card-label">Message on Facebook</div>
+        <div class="contact-card-val">Angelica Arriesgado</div>
+      </a>
+    </div>
+    <p class="contact-note">I typically respond within <strong>24 hours</strong>. Looking forward to hearing from you.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-logo" href="#">Angelica Arriesgado</a>
+  <p>© 2026 · Social Media Manager · Philippines</p>
+  <a class="footer-back" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+</footer>
+
+</body>
+</html>
